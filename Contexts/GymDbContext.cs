@@ -4,13 +4,10 @@ using System.Reflection;
 
 namespace GymSystemManagement.Contexts
 {
-    public class GymDbContext :DbContext
+    public class GymDbContext : DbContext
     {
-        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-        {
-            optionsBuilder.UseSqlServer(
-            "Server=.;Database=GymSystem;Trusted_Connection=True;TrustServerCertificate=True;");
-        }
+        public GymDbContext(DbContextOptions<GymDbContext>options):base(options) {}
+
         #region DbSet
         public DbSet<Member> Members { get; set; }
         public DbSet<MemberPlan> MemberPlans { get; set; }

@@ -8,6 +8,7 @@
 
   <ItemGroup>
     <Folder Include="Enums\" />
+    <Folder Include="Repositorys_Entitys\" />
   </ItemGroup>
 
   <ItemGroup>

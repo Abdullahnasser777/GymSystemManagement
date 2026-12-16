@@ -1,3 +1,8 @@
+using GymSystemManagement.Contexts;
+using GymSystemManagement.Repositorys;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+
 namespace GymSystemManagement
 {
     public class Program
@@ -7,7 +12,25 @@ namespace GymSystemManagement
             var builder = WebApplication.CreateBuilder(args);
 
             // Add services to the container.
-            builder.Services.AddControllersWithViews();
+            builder.Services.AddControllersWithViews(o=> 
+            {
+                o.Filters.Add(new AutoValidateAntiforgeryTokenAttribute());
+            });
+
+            builder.Services.AddScoped<IPlanRepository, PlanRepository>();
+
+            builder.Services.AddScoped<IMemberPlanRepository, MemberPlanRepository>();
+
+            builder.Services.AddDbContext<GymDbContext>(options =>
+            {
+                //options.UseSqlServer(builder.Configuration.GetSection("ConnectionStrings")["DefaultConnection"];
+                //options.UseSqlServer(builder.Configuration.GetSection["ConnectionStrings":"DefaultConnection"]);
+            options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
+            
+            });
+
+
+
 
             var app = builder.Build();
 
@@ -31,6 +54,7 @@ namespace GymSystemManagement
                 .WithStaticAssets();
 
             app.Run();
+            
         }
     }
 }

@@ -1,5 +1,7 @@
 ﻿
 using GymSystemManagement.Enums;
+using System.ComponentModel;
+using System.ComponentModel.DataAnnotations;
 
 namespace GymSystemManagement.Entitys
 {

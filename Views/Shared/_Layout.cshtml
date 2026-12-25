@@ -35,7 +35,7 @@
                 <div class="nav-group">
                     <div class="nav-label">People</div>
                     <a class="nav-link-r" asp-controller="Member" asp-action="Index"><i class="bi bi-people"></i> Members</a>
-                    <a class="nav-link-r" asp-controller="Trainer " asp-action="Index"><i class="bi bi-person-badge"></i> Trainers</a>
+                    <a class="nav-link-r" asp-controller="Trainer" asp-action="Index"><i class="bi bi-person-badge"></i> Trainers</a>
                 </div>
                 <div class="nav-group">
                     <div class="nav-label">Gym</div>
@@ -55,12 +55,25 @@
         <div class="main">
             <header class="topbar">
                 <button class="burger" type="button" data-nav-toggle aria-label="Open menu"><i class="bi bi-list"></i></button>
-                <div class="crumbs">
+                @* <div class="crumbs">
                     <a href="index.html"><i class="bi bi-house-door"></i></a>
                     <span class="sep">/</span>
                     <!-- BACKEND: Current page name -->
-                    <span class="here">@ViewData["Title"]_Page</span>
+                    <span class="here">@ViewData["Title"]</span>
+                </div> *@
+                <div class="crumbs">
+                    <a asp-controller="Home" asp-action="Index"><i class="bi bi-house-door"></i></a>
+                    <span class="sep">/</span>
+                    @if (ViewData["ParentTitle"] is string parentTitle)
+                        {
+                            var parentUrl = ViewData["ParentUrl"] as string ?? "#";
+                        <a href="@parentUrl">@parentTitle</a>
+                             <span class="sep">/</span>
+                        }
+                        <!-- BACKEND: Current page name -->
+                             <span class="here">@ViewData["Title"]</span>
                 </div>
+
                 <div class="topbar-right">
                     <!-- BACKEND: Today's date With Format dddd, d MMM yyyy -->
                     <span class="date-chip"><i class="bi bi-calendar3"></i> @DateTime.Now.ToString("dddd,d MMM,yyyy")</span>
@@ -70,12 +83,25 @@
 
             <!-- ==================== PAGE CONTENT: /Plan/Index ==================== -->
             <main class="content">
+                @if (TempData["SuccessMessage"] is not null || TempData["ErrorMessage"] is not null)
+{
+    <div class="toasts" role="status" aria-live="polite">
+        @if (TempData["SuccessMessage"] is not null)
+        {
+            <div class="toast-r"><i class="bi bi-check-circle-fill"></i><span>@TempData["SuccessMessage"]</span><button type="button" aria-label="Close">&times;</button></div>
+        }
+        @if (TempData["ErrorMessage"] is not null)
+        {
+            <div class="toast-r error"><i class="bi bi-exclamation-circle-fill"></i><span>@TempData["ErrorMessage"]</span><button type="button" aria-label="Close">&times;</button></div>
+        }
+    </div>
+}
             @RenderBody()
         </main>
     </div>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
-    @await RenderSectionAsync("Scripts", required: false)
+    @await RenderSectionAsync("ValidetionScripts", required: false)
 </body>
 </html>

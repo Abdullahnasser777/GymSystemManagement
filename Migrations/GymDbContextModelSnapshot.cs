@@ -52,16 +52,16 @@ namespace GymSystemManagement.Migrations
                         .HasMaxLength(60)
                         .HasColumnType("VarChar");
 
+                    b.Property<string>("Phone")
+                        .IsRequired()
+                        .HasMaxLength(11)
+                        .HasColumnType("VarChar");
+
                     b.Property<string>("Photo")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("datetime2");
-
-                    b.Property<string>("phone")
-                        .IsRequired()
-                        .HasMaxLength(11)
-                        .HasColumnType("VarChar");
 
                     b.ComplexProperty<Dictionary<string, object>>("Address", "GymSystemManagement.Entitys.Member.Address#Address", b1 =>
                         {
@@ -84,14 +84,14 @@ namespace GymSystemManagement.Migrations
                     b.HasIndex("Email")
                         .IsUnique();
 
-                    b.HasIndex("phone")
+                    b.HasIndex("Phone")
                         .IsUnique();
 
                     b.ToTable("Members", t =>
                         {
                             t.HasCheckConstraint("CheckEmail", "Email Like '_%@_%._%'");
 
-                            t.HasCheckConstraint("CheckPhone", "Len(Phone)=11 And Phone Like '010%' Or Phone Like '011'  Or Phone Like '012%'  Or Phone Like '015%'");
+                            t.HasCheckConstraint("CheckPhone", "Len(Phone)=11 And Phone Like '010%' Or Phone Like '011%'  Or Phone Like '012%'  Or Phone Like '015%'");
                         });
                 });
 
@@ -115,9 +115,6 @@ namespace GymSystemManagement.Migrations
                         .HasColumnType("int");
 
                     b.Property<int>("PlanId")
-                        .HasColumnType("int");
-
-                    b.Property<int>("PlansId")
                         .HasColumnType("int");
 
                     b.Property<DateTime>("StartDate")
@@ -254,16 +251,16 @@ namespace GymSystemManagement.Migrations
                         .HasMaxLength(60)
                         .HasColumnType("VarChar");
 
+                    b.Property<string>("Phone")
+                        .IsRequired()
+                        .HasMaxLength(11)
+                        .HasColumnType("VarChar");
+
                     b.Property<int>("Specialitys")
                         .HasColumnType("int");
 
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("datetime2");
-
-                    b.Property<string>("phone")
-                        .IsRequired()
-                        .HasMaxLength(11)
-                        .HasColumnType("VarChar");
 
                     b.ComplexProperty<Dictionary<string, object>>("Address", "GymSystemManagement.Entitys.Trainer.Address#Address", b1 =>
                         {
@@ -286,7 +283,7 @@ namespace GymSystemManagement.Migrations
                     b.HasIndex("Email")
                         .IsUnique();
 
-                    b.HasIndex("phone")
+                    b.HasIndex("Phone")
                         .IsUnique();
 
                     b.ToTable("Trainers", t =>
@@ -294,7 +291,7 @@ namespace GymSystemManagement.Migrations
                             t.HasCheckConstraint("CheckEmail", "Email Like '_%@_%._%'")
                                 .HasName("CheckEmail1");
 
-                            t.HasCheckConstraint("CheckPhone", "Len(Phone)=11 And Phone Like '010%' Or Phone Like '011'  Or Phone Like '012%'  Or Phone Like '015%'")
+                            t.HasCheckConstraint("CheckPhone", "Len(Phone)=11 And Phone Like '010%' Or Phone Like '011%'  Or Phone Like '012%'  Or Phone Like '015%'")
                                 .HasName("CheckPhone1");
                         });
                 });

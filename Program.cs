@@ -1,7 +1,15 @@
 using GymSystemManagement.Contexts;
-using GymSystemManagement.Repositorys;
+using GymSystemManagement.Profils;
+using GymSystemManagement.Reposiorty.Repositorys_Classes;
+using GymSystemManagement.Reposiorty.Repositorys_InterFace;
+using GymSystemManagement.Reposiortys.Repositorys_InterFace;
+using GymSystemManagement.Repositorys.Repositorys_Classes;
+using GymSystemManagement.Repositorys.Repositorys_InterFace;
+using GymSystemManagement.Services.Classes;
+using GymSystemManagement.Services.InterFace;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+
 
 namespace GymSystemManagement
 {
@@ -16,10 +24,27 @@ namespace GymSystemManagement
             {
                 o.Filters.Add(new AutoValidateAntiforgeryTokenAttribute());
             });
+            #region Auto Mapping
+            builder.Services.AddAutoMapper(map => map.AddProfile(new MapperProfils()));
+            #endregion
 
+            #region Repositorys
             builder.Services.AddScoped<IPlanRepository, PlanRepository>();
 
             builder.Services.AddScoped<IMemberPlanRepository, MemberPlanRepository>();
+
+            builder.Services.AddScoped<IMemberRepository, MemberRepository>();
+
+            builder.Services.AddScoped<ITrainerRepository, TrainerRepository>();
+            builder.Services.AddScoped<ISessionRepository, SessionRepository>();
+            #endregion
+
+            #region Services
+            builder.Services.AddScoped<IPlanServices, PlanServices>();
+
+            builder.Services.AddScoped<IMemberService, MemberService>(); 
+            builder.Services.AddScoped<ITrainerServices, TrainerServices>();
+            #endregion
 
             builder.Services.AddDbContext<GymDbContext>(options =>
             {

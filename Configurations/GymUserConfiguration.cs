@@ -12,12 +12,12 @@ namespace GymSystemManagement.Configurations
                 .HasColumnType("VarChar")
                 .HasMaxLength(60);
             
-            builder.Property(x => x.phone)
+            builder.Property(x => x.Phone)
                 .HasColumnType("VarChar")
                 .HasMaxLength(11);
 
             
-            builder.HasIndex(x => x.phone).IsUnique();
+            builder.HasIndex(x => x.Phone).IsUnique();
             
             builder.HasIndex(x => x.Email).IsUnique();
             
@@ -26,7 +26,7 @@ namespace GymSystemManagement.Configurations
             builder.ToTable(t =>
             {
                 t.HasCheckConstraint("CheckEmail", "Email Like '_%@_%._%'");//Abdullah@Gmail.Com
-                t.HasCheckConstraint("CheckPhone", "Len(Phone)=11 And Phone Like '010%' Or Phone Like '011'  Or Phone Like '012%'  Or Phone Like '015%'");
+                t.HasCheckConstraint("CheckPhone", "Len(Phone)=11 And Phone Like '010%' Or Phone Like '011%'  Or Phone Like '012%'  Or Phone Like '015%'");
                 
             });
         }

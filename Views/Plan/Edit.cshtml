@@ -1,6 +1,6 @@
 ﻿@model UpdatePlanViewModel
 @{
-    ViewData["Title"] = "All_Plan";
+    ViewData["Title"] = "Edit_Page";
 }
  
 <h1>@ViewBag.Message</h1>
@@ -49,3 +49,7 @@
         <button type="submit" class="btn-r btn-primary-r"><i class="bi bi-check2"></i> Save plan</button>
     </div>
 </form>
+@section ValidetionScripts
+{
+    <partial name="_ValidationScriptsPartial" />
+}

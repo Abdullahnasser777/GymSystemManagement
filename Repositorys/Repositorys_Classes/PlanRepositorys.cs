@@ -1,8 +1,9 @@
 ﻿using GymSystemManagement.Contexts;
 using GymSystemManagement.Entitys;
+using GymSystemManagement.Reposiorty.Repositorys_InterFace;
 using Microsoft.EntityFrameworkCore;
 
-namespace GymSystemManagement.Repositorys
+namespace GymSystemManagement.Reposiorty.Repositorys_Classes
 {
     public class PlanRepository : IPlanRepository
     {
@@ -19,7 +20,7 @@ namespace GymSystemManagement.Repositorys
           return await  _dbContext.Plans.FindAsync([id], ct);
         }
 
-        public async Task<int> UpdateAsync(Plan plan, CancellationToken ct = default)
+        public async Task<int> UpdateAsync(CancellationToken ct = default)
         {
             //_dbContext.Plans.Update(plan);
             try

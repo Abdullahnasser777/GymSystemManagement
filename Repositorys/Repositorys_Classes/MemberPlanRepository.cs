@@ -1,9 +1,10 @@
 ﻿using GymSystemManagement.Contexts;
 using GymSystemManagement.Entitys;
+using GymSystemManagement.Reposiorty.Repositorys_InterFace;
 using Microsoft.EntityFrameworkCore;
 using System.Linq.Expressions;
 
-namespace GymSystemManagement.Repositorys
+namespace GymSystemManagement.Reposiorty.Repositorys_Classes
 {
     public class MemberPlanRepository : IMemberPlanRepository
     {

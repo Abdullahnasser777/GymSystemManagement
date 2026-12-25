@@ -1,7 +1,7 @@
 ﻿using GymSystemManagement.Entitys;
 using System.Linq.Expressions;
 
-namespace GymSystemManagement.Repositorys
+namespace GymSystemManagement.Reposiorty.Repositorys_InterFace
 {
     public interface IMemberPlanRepository
     {
